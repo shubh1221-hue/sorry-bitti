@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sorry Bitti ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(black, #ff4d6d);
+            color: white;
+            font-family: Arial;
+            overflow: hidden;
+        }
+
+        #container {
+            text-align: center;
+            transition: opacity 0.8s;
+        }
+
+        img {
+            width: 220px;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-top: 15px;
+        }
+
+        /* HEARTS */
+        .heart {
+            position: absolute;
+            color: red;
+            animation: float 6s linear infinite;
+            opacity: 0.8;
+        }
+
+        /* STARS */
+        .star {
+            position: absolute;
+            color: white;
+            animation: twinkle 2s infinite alternate;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); }
+            100% { transform: translateY(-10vh); }
+        }
+
+        @keyframes twinkle {
+            from { opacity: 0.3; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="container">
+    <img id="gif" src="aellow.gif">
+    <h1 id="text">Bitti 😔 main sach me sorry hu...</h1>
+</div>
+
+<audio autoplay loop>
+    <source src="Tere liye.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    let data = [
+        { gif: "aellow.gif", text: "Bitti 😔 main sach me sorry hu..." },
+        { gif: "please.gif", text: "Please Bitti 🙏 ek baar maaf kar do..." },
+        { gif: "solly.gif", text: "Solly Bitti 🥺 ab aisa kabhi nahi hoga..." },
+        { gif: "please.gif", text: " Aap mera sabkuch hai 💖" },
+        { gif: "aellow.gif", text: "I really miss you Bitti ❤️" }
+    ];
+
+    let i = 0;
+
+    setInterval(() => {
+        let container = document.getElementById("container");
+
+        container.style.opacity = 0;
+
+        setTimeout(() => {
+            document.getElementById("gif").src = data[i].gif;
+            document.getElementById("text").innerText = data[i].text;
+
+            container.style.opacity = 1;
+            i = (i + 1) % data.length;
+        }, 800);
+
+    }, 3000);
+
+    // HEARTS ❤️ (limited to avoid clutter)
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 15 + 10) + "px";
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 500);
+
+    // STARS ✨ (light effect)
+    setInterval(() => {
+        let star = document.createElement("div");
+        star.innerHTML = "✨";
+        star.className = "star";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.top = Math.random() * 100 + "vh";
+
+        document.body.appendChild(star);
+        setTimeout(() => star.remove(), 2000);
+    }, 400);
+</script>
+
+</body>
+</html>
